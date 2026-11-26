@@ -1,24 +1,35 @@
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import ExpertiseSection from "@/components/ExpertiseSection";
-import WorkSection from "@/components/WorkSection";
-import ProcessSection from "@/components/ProcessSection";
-import CTASection from "@/components/CTASection";
-import Footer from "@/components/Footer";
-import VisualBreak from "@/components/VisualBreak";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import MarqueeBand from "@/components/site/MarqueeBand";
+import {
+  AboutSection,
+  ConceptsSection,
+  ContactSection,
+  FAQSection,
+  HeroSection,
+  ProcessSection,
+  SelectedWorkSection,
+  ServicesSection,
+  WhySection,
+} from "@/components/site/HomeSections";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <HeroSection />
-      <AboutSection />
-      <ExpertiseSection />
-      <VisualBreak height="medium" />
-      <WorkSection />
-      <ProcessSection />
-      {/* <VisualBreak height="small" /> */}
-      <CTASection />
-      <Footer />
-    </main>
+    <>
+      <SiteHeader />
+      <main>
+        <HeroSection />
+        <MarqueeBand />
+        <ServicesSection />
+        <SelectedWorkSection />
+        <ConceptsSection />
+        <WhySection />
+        <ProcessSection />
+        <AboutSection />
+        <FAQSection />
+        <ContactSection />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

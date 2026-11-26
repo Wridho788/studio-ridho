@@ -3,88 +3,356 @@
 @tailwind utilities;
 
 :root {
-  --deep-primary: #191726;
-  --deep-secondary: #2D2945;
-  --accent-warm: #FF8800;
-  --accent-hover: #ff9933;
-  --neutral-bg: #f5f5f5;
-  --text-primary: #191726;
-  --text-secondary: #6b7280;
-  --border: #e5e7eb;
-  
-  --font-heading: var(--font-sora);
-  --font-body: var(--font-inter);
-  
-  /* Motion tokens */
-  --motion-duration: 300ms;
-  --motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-void: #0a0c0f;
+  --color-deck: #101419;
+  --color-surface: #161a20;
+  --color-surface-raised: #1d222a;
+  --color-surface-sunken: #0e1116;
+
+  --color-paper: #eae7e0;
+  --color-paper-dim: #b4b9c2;
+  --color-paper-faint: #767d88;
+
+  --color-accent: #ff6a3d;
+  --color-accent-soft: #ff8a5c;
+  --color-accent-deep: #d64e24;
+
+  --color-line: #232830;
+  --color-line-strong: #333b47;
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-body: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --container-width: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+  --header-height: 68px;
+  --radius-card: 10px;
+  --radius-frame: 16px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  * {
-    @apply m-0 p-0 box-border;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
   }
 
   body {
-    @apply bg-white text-deep-primary;
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    min-width: 320px;
+    background: var(--color-void);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: 1rem;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-size: 16px;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sora), system-ui, sans-serif;
-    @apply font-semibold text-deep-primary;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+  /* The identity is a grotesk for display, a serif for reading, a mono for
+     instrument labels. Nothing else sets body copy. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-paper);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
-  /* Smooth scroll */
-  html {
-    scroll-behavior: smooth;
+  p {
+    text-wrap: pretty;
   }
 
-  /* Focus styles for accessibility */
-  *:focus-visible {
-    @apply outline-2 outline-accent-warm outline-offset-2;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-void);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border: 3px solid var(--color-void);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-paper-faint);
   }
 }
 
-/* Reduced motion support */
+@layer components {
+  .site-container {
+    width: min(100% - (var(--gutter) * 2), var(--container-width));
+    margin-inline: auto;
+  }
+
+  .section-space {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+
+  /* Small uppercase label used for eyebrows, metadata and index markers. */
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  /* Monospaced value used in readouts and spec rows. */
+  .mono-value {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule {
+    height: 1px;
+    width: 100%;
+    background: var(--color-line);
+  }
+
+  /* Blueprint grid. One accent, held far below the threshold of distraction. */
+  .grid-lines {
+    background-image: linear-gradient(to right, rgba(234, 231, 224, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(234, 231, 224, 0.045) 1px, transparent 1px);
+    background-size: 76px 76px;
+  }
+
+  .grid-lines-fine {
+    background-image: linear-gradient(to right, rgba(234, 231, 224, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(234, 231, 224, 0.03) 1px, transparent 1px);
+    background-size: 19px 19px;
+  }
+
+  /* Fine film grain, used only over large dark fields to kill banding. */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  }
+
+  /* Instrument panel: a plane lifted off the page by a hairline, with
+     optional corner registration marks. */
+  .plate {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+  }
+
+  .plate-sunken {
+    background: var(--color-surface-sunken);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+  }
+
+  /* Registration brackets drawn in the corners of a panel. */
+  .brackets::before,
+  .brackets::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .brackets::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid var(--color-accent);
+    border-left: 1px solid var(--color-accent);
+    border-top-left-radius: var(--radius-frame);
+  }
+
+  .brackets::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid var(--color-accent);
+    border-right: 1px solid var(--color-accent);
+    border-bottom-right-radius: var(--radius-frame);
+  }
+
+  /* Ruler ticks along a rule, like a measurement edge. */
+  .ticks {
+    position: relative;
+    height: 9px;
+    background-image: linear-gradient(to right, var(--color-line-strong) 1px, transparent 1px);
+    background-size: 12px 100%;
+    background-position: bottom left;
+    background-repeat: repeat-x;
+    opacity: 0.7;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out),
+      border-color 240ms var(--ease-out), transform 240ms var(--ease-out),
+      box-shadow 240ms var(--ease-out);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-void);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-soft);
+    box-shadow: 0 0 0 1px rgba(255, 106, 61, 0.4), 0 16px 34px -20px rgba(255, 106, 61, 0.7);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-paper);
+    background: transparent;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-paper-dim);
+    background: rgba(234, 231, 224, 0.05);
+  }
+
+  .btn-quiet {
+    border: 1px solid transparent;
+    color: var(--color-paper-dim);
+    background: transparent;
+  }
+
+  .btn-quiet:hover {
+    color: var(--color-paper);
+    background: rgba(234, 231, 224, 0.05);
+  }
+
+  /* Text link with an underline that draws in on hover. */
+  .link-underline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-paper);
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 320ms var(--ease-out);
+  }
+
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Long-form copy: serif, slightly dimmed, with a comfortable measure. */
+  .prose-body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-paper-dim);
+  }
+
+  /* Status readout: a filled square means running, a hollow one means not. */
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* Selection color */
-::selection {
-  @apply bg-accent-warm text-white;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-neutral-bg;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-deep-secondary rounded;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-deep-primary;
 }
